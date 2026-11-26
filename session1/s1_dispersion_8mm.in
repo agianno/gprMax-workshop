@@ -1,0 +1,17 @@
+## Session 1 - numerical dispersion: the same pulse travelling 0.40 m through
+## a homogeneous medium (er = 6), on a 8mm grid.
+## Compare the three files s1_dispersion_2mm / 5mm / 8mm:
+##   python ../tools/compare_ascans.py s1_dispersion_2mm.h5 s1_dispersion_5mm.h5 s1_dispersion_8mm.h5
+## Read the "Spatial-resolution analysis" line that gprMax prints for each.
+#title: Numerical dispersion test, 8mm cells
+#domain_mode: TM
+#domain: 0.640 0.320 inf
+#dx_dy_dz: 0.008 0.008 0.008
+#time_window: 6e-9
+
+#material: 6 0 1 0 half_space
+#box: 0 0 0 0.640 0.320 inf half_space
+
+#waveform: ricker 1 1.5e9 my_ricker
+#hertzian_dipole: z 0.120 0.160 inf my_ricker
+#rx: 0.520 0.160 inf

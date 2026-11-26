@@ -1,0 +1,32 @@
+## Session 1 - the running example of the workshop
+## A-scan from a metal cylinder buried in a dielectric half-space (2D, TMz)
+## Run:   python -m gprMax s1_cylinder_Ascan_2D.in
+## Check: python -m gprMax s1_cylinder_Ascan_2D.in --geometry-only
+
+## 1. How big is the problem?  2D model: z is the invariant axis (inf), TM mode
+#title: A-scan from a metal cylinder buried in a dielectric half-space
+#domain_mode: TM
+#domain: 0.240 0.210 inf
+
+## 2. How fine must the grid be?  2 mm cells
+#dx_dy_dz: 0.002 0.002 0.002
+
+## 3. How long must it run?  3 ns
+#time_window: 3e-9
+
+## 4. What are the media?  er=6, sigma=0, mr=1, sigma*=0
+#material: 6 0 1 0 half_space
+
+## 5. What excites the model?  Ricker, 1.5 GHz, z-polarised Hertzian dipole
+#waveform: ricker 1 1.5e9 my_ricker
+#hertzian_dipole: z 0.100 0.170 inf my_ricker
+
+## 6. What do we record?  one receiver, 40 mm from the source
+#rx: 0.140 0.170 inf
+
+## 7. What is in the ground?  background first, target last
+#box: 0 0 0 0.240 0.170 inf half_space
+#cylinder: 0.120 0.080 0 0.120 0.080 inf 0.010 pec
+
+## 8. Look before you run
+#geometry_view: 0 0 0 0.240 0.210 inf 0.002 0.002 0.002 s1_cylinder_Ascan_2D n

@@ -1,0 +1,24 @@
+# ---- Instructor material: kept in this folder, not published
+instructor/
+
+# ---- Answers to the write-it-yourself tasks.
+# To release one after its session, delete its line here and commit.
+session1/s1_solution_second_target.in
+session2/s2_solution_three_depths.py
+
+# ---- Output of running the models
+*.h5
+*.vtkhdf
+*_snaps/
+# ...except the two pre-computed antenna B-scans
+!precomputed/*.h5
+
+# ---- Participants' own copies and saved figures
+my_*
+session*/*.png
+
+# ---- Python and system files
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

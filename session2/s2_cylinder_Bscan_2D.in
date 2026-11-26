@@ -1,0 +1,22 @@
+## Session 2 - B-scan over the buried cylinder (hash-command version)
+## The same model as the A-scan, with the source and receiver moved to the
+## start of the survey line and stepped 2 mm for every run.
+## Run:    python -m gprMax s2_cylinder_Bscan_2D.in -n 60
+## Merge:  python -m gprMax.toolboxes.Utilities.outputfiles_merge s2_cylinder_Bscan_2D
+## Plot:   python -m gprMax.toolboxes.Plotting.plot_Bscan s2_cylinder_Bscan_2D_merged.h5 Ez
+#title: B-scan from a metal cylinder buried in a dielectric half-space
+#domain_mode: TM
+#domain: 0.240 0.210 inf
+#dx_dy_dz: 0.002 0.002 0.002
+#time_window: 3e-9
+
+#material: 6 0 1 0 half_space
+
+#waveform: ricker 1 1.5e9 my_ricker
+#hertzian_dipole: z 0.040 0.170 inf my_ricker
+#rx: 0.080 0.170 inf
+#src_steps: 0.002 0 0
+#rx_steps: 0.002 0 0
+
+#box: 0 0 0 0.240 0.170 inf half_space
+#cylinder: 0.120 0.080 0 0.120 0.080 inf 0.010 pec

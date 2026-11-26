@@ -1,0 +1,29 @@
+## Session 3 - live antenna build, stage 1: a thin-wire dipole
+## Run:      python -m gprMax s3_live_stage1.in
+## Look:     python -m gprMax s3_live_stage1.in --geometry-only   (open the .vtkhdf file in ParaView)
+## Compare:  python ../tools/compare_ascans.py s3_live_stage1.h5 s3_live_stage1.h5 --component Ey
+## Feed:     python -m gprMax.toolboxes.Plotting.plot_port s3_live_stage1.h5 --fmin 0.2e9 --fmax 3e9
+##
+## Each stage file is the previous one with a block of lines added at the end.
+## The antenna lies in the x-y plane at z = 0.150 m with its arms along y.
+
+#title: Workshop antenna, stage 1: a thin-wire dipole
+#domain: 0.200 0.220 0.260
+#dx_dy_dz: 0.002 0.002 0.002
+#time_window: 8e-9
+
+## Feed: a 50 ohm voltage source across a one-cell gap at the centre
+#waveform: gaussian 1 1e9 my_pulse
+#voltage_source: y 0.100 0.110 0.150 50 my_pulse
+
+## Probes: 0.10 m below the antenna (rx 1) and 0.06 m above it (rx 2)
+#rx: 0.100 0.110 0.050 below Ey
+#rx: 0.100 0.110 0.210 above Ey
+
+## Fine geometry view of the antenna (shows wires and plates)
+#geometry_view: 0.030 0.030 0.130 0.170 0.190 0.200 0.002 0.002 0.002 s3_live_stage1 f
+
+## ---- Stage 1: a dipole. Two 48 mm wires along y, with the feed gap kept open
+#edge: 0.100 0.112 0.150 0.100 0.160 0.150 pec
+#edge: 0.100 0.062 0.150 0.100 0.110 0.150 pec
+#edge: 0.100 0.110 0.150 0.100 0.112 0.150 free_space

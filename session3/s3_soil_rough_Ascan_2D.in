@@ -1,0 +1,34 @@
+## Session 3 - heterogeneous soil with a rough surface (2D): the complete model.
+## The running example with the half-space replaced by a Peplinski soil,
+## distributed with fractal statistics, under a rough surface.
+## Check:    python -m gprMax s3_soil_rough_Ascan_2D.in --geometry-only
+## Run:      python -m gprMax s3_soil_rough_Ascan_2D.in
+## Compare:  python ../tools/compare_ascans.py ../session1/s1_cylinder_Ascan_2D.h5 s3_soil_rough_Ascan_2D.h5
+#title: A-scan from a metal cylinder buried in a heterogeneous soil
+#domain_mode: TM
+#domain: 0.240 0.210 inf
+#dx_dy_dz: 0.002 0.002 0.002
+#time_window: 4e-9
+
+## Source and receiver at 0.172 m: one cell above the highest point the
+## rough surface can reach (0.170 m), so they are never on or in the soil
+#waveform: ricker 1 1.5e9 my_ricker
+#hertzian_dipole: z 0.100 0.172 inf my_ricker
+#rx: 0.140 0.172 inf
+
+## Soil: sand fraction 0.5, clay fraction 0.5, bulk density 2.0 g/cm3,
+## sand particle density 2.66 g/cm3, volumetric water content 0.1% to 25%
+#soil_peplinski: 0.5 0.5 2.0 2.66 0.001 0.25 my_soil
+
+## Fractal box: fractal dimension 1.5, equal weighting in x y z,
+## 50 materials taken from the soil model, random seed 42
+#fractal_box: 0 0 0 0.240 0.166 inf 1.5 1 1 1 50 my_soil my_soil_box 42
+
+## Rough surface on the top (y) face of the fractal box: the surface height
+## varies between 0.160 m and 0.170 m
+#add_surface_roughness: 0 0.166 0 0.240 0.166 inf 1.5 1 1 0.160 0.170 my_soil_box 7
+
+## Target painted after the soil
+#cylinder: 0.120 0.080 0 0.120 0.080 inf 0.010 pec
+
+#geometry_view: 0 0 0 0.240 0.210 inf 0.002 0.002 0.002 s3_soil_rough_Ascan_2D n
